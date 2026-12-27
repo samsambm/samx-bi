@@ -23,6 +23,7 @@
     <a class="brand" href="#"><bdi dir="ltr">SAM<span>-X</span></bdi> <small>פתרונות BI לעסקים</small></a>
     <nav>
       <a href="#demos">דוגמאות</a>
+      <a href="#products">מוצרים</a>
       <a href="#build">מה בונים</a>
       <a href="#how">איך זה עובד</a>
       <a href="#plans">חבילות</a>
@@ -87,6 +88,39 @@
           </div>
           <h3>שיווק ומכירות</h3>
           <p>מאיפה מגיעים הלידים, איפה הם נתקעים ומה נסגר בסוף.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="wrap">
+      <h2>מוצרים שכבר פיתחתי</h2>
+      <p class="sub">מערכות של <bdi dir="ltr">SAM-X</bdi> שאפשר להטמיע אצלכם.</p>
+      <div class="grid two">
+        <article class="card product wide">
+          <div>
+            <h3><bdi dir="ltr">CapBI</bdi></h3>
+            <p class="tag">מערכת BI ודוחות עצמאית</p>
+            <p>טוענים נתונים מאקסל, ממסדי נתונים ומ־API, מנקים אותם ובונים דשבורדים בלי קוד. המערכת מותקנת על השרת שלכם, העובדים צופים בדוחות מהדפדפן לפי הרשאות, וכשמדד חוצה יעד נשלחת התראה.</p>
+            <a class="btn ghost small" data-wa data-product="CapBI" target="_blank" rel="noopener">להדגמה של CapBI</a>
+          </div>
+          <figure>
+            <img src="images/capbi-dashboard.png" width="1294" height="725" loading="lazy" alt="דשבורד ב־CapBI: סיכומי הכנסות ורווח, מגמה חודשית, הכנסות לפי סניף ולפי קטגוריה">
+            <figcaption>צילום מסך מהמערכת, עם נתוני דמו.</figcaption>
+          </figure>
+        </article>
+        <article class="card product">
+          <h3><bdi dir="ltr">NeatRow</bdi></h3>
+          <p class="tag">מערכת לניהול פרויקטים</p>
+          <p>לקוחות, פרויקטים, משימות ותזכורות במקום אחד, כדי שכל דבר שדורש טיפול יהיה מול העיניים.</p>
+          <a class="btn ghost small" data-wa data-product="NeatRow" target="_blank" rel="noopener">להדגמה של NeatRow</a>
+        </article>
+        <article class="card product">
+          <h3><bdi dir="ltr">AlertMeThis</bdi></h3>
+          <p class="tag">התראות למייל ולוואטסאפ</p>
+          <p>מתחברת למערכות שונות באמצעות API ושולחת התראות למייל ולוואטסאפ.</p>
+          <a class="btn ghost small" data-wa data-product="AlertMeThis" target="_blank" rel="noopener">להדגמה של AlertMeThis</a>
         </article>
       </div>
     </div>
@@ -206,10 +240,12 @@
 </footer>
 
 <script>
-  // One place for the number; a button inside a plan names that plan in the message.
+  // One place for the number; a plan or product button names it in the message.
   document.querySelectorAll("[data-wa]").forEach(function (link) {
     var plan = link.getAttribute("data-wa");
     var text = "היי, הגעתי מהאתר של SAM-X ואשמח לקבוע פגישת היכרות" + (plan ? " (מתעניינים בחבילת " + plan + ")" : "");
+    var product = link.getAttribute("data-product");
+    if (product) text += " (מתעניינים במוצר " + product + ")";
     link.href = "https://wa.me/972542427067?text=" + encodeURIComponent(text);
   });
 </script>

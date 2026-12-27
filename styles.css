@@ -131,3 +131,12 @@ nav.legal a[aria-current] { font-weight: 700; }
 @media (max-width: 860px) { .demos { gap: 28px; } }
 
 .cta a:not(.btn) { color: #fff; }
+
+.product, .product > div { display: flex; flex-direction: column; align-items: flex-start; }
+.product .btn { margin-top: auto; }
+.tag { color: var(--teal-dark); font-weight: 700; margin-bottom: 10px; }
+.product p:not(.tag) { margin-bottom: 18px; }
+.product.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 3fr; gap: 28px; align-items: center; }
+.product img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.product figcaption { font-size: .85rem; margin-top: 6px; }
+@media (max-width: 860px) { .product.wide { grid-template-columns: 1fr; } }
