@@ -1,6 +1,7 @@
 /** @OnlyCurrentDoc */
 // Paste into the leads sheet: Extensions > Apps Script. Appends one row per form submission.
 const SHEET_GID = 539507336;
+const NOTIFY_EMAIL = 'samsambm@gmail.com';
 const HEADERS = ['תאריך', 'שם', 'טלפון', 'שם חברה'];
 
 function doPost(e) {
@@ -30,7 +31,19 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+  notify(name, phone, company);
   return reply(true);
+}
+
+// The lead is already saved, so a mail failure must not show the visitor an error.
+function notify(name, phone, company) {
+  const plain = function (text) { return text.replace(/^'/, ''); };
+  try {
+    MailApp.sendEmail(NOTIFY_EMAIL, 'ליד חדש מהאתר: ' + plain(name),
+      'שם: ' + plain(name) + '\nטלפון: ' + phone + '\nשם חברה: ' + (plain(company) || '-'));
+  } catch (error) {
+    console.error(error);
+  }
 }
 
 // Cut long input, and stop text such as "=..." from running as a formula in the sheet.
