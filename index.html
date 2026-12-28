@@ -27,6 +27,7 @@
       <a href="#build">מה בונים</a>
       <a href="#how">איך זה עובד</a>
       <a href="#plans">חבילות</a>
+      <a href="#contact" data-contact hidden>השארת פרטים</a>
     </nav>
     <a class="btn small" data-wa target="_blank" rel="noopener">וואטסאפ</a>
   </div>
@@ -227,6 +228,20 @@
       </div>
     </div>
   </section>
+  <section id="contact" class="tinted" hidden>
+    <div class="wrap">
+      <h2>השאירו פרטים ואחזור אליכם</h2>
+      <form class="lead-form" novalidate>
+        <label>שם<input name="name" autocomplete="name" maxlength="80" required aria-describedby="name-error"><span class="error" id="name-error"></span></label>
+        <label>טלפון<input name="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="20" required aria-describedby="phone-error"><span class="error" id="phone-error"></span></label>
+        <label>שם חברה (לא חובה)<input name="company" autocomplete="organization" maxlength="80"></label>
+        <label class="trap" aria-hidden="true">אתר<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn" type="submit">חזרו אליי</button>
+        <p class="consent">הפרטים ישמשו רק כדי לחזור אליכם. <a href="privacy.html">מדיניות הפרטיות</a></p>
+        <p class="status" role="status"></p>
+      </form>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -248,6 +263,41 @@
     var product = link.getAttribute("data-product");
     if (product) text += " (מתעניינים במוצר " + product + ")";
     link.href = "https://wa.me/972542427067?text=" + encodeURIComponent(text);
+  });
+  // Lead form. It stays hidden until the address of the Google Apps Script is set here.
+  var LEADS_URL = "";
+  var contact = document.getElementById("contact");
+  if (LEADS_URL) document.querySelectorAll("#contact, [data-contact]").forEach(function (el) { el.hidden = false; });
+
+  var form = contact.querySelector("form");
+  var statusLine = form.querySelector(".status");
+
+  function fail(input, message) {
+    input.setAttribute("aria-invalid", message ? "true" : "false");
+    document.getElementById(input.name + "-error").textContent = message;
+    return !message;
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var name = form.elements.name, phone = form.elements.phone, button = form.querySelector("button");
+    var digits = phone.value.replace(/[\s\-().]/g, "").replace(/^\+?972/, "0");
+    var nameOk = fail(name, name.value.trim().length < 2 ? "נא למלא שם" : "");
+    // Mobile and VoIP numbers have 10 digits, landlines 9.
+    var phoneOk = fail(phone, /^0(5\d{8}|7\d{8}|[23489]\d{7})$/.test(digits) ? "" : "מספר לא תקין. בדקו שלא חסרות ספרות, לדוגמה 050-1234567");
+    if (!nameOk || !phoneOk) { (nameOk ? phone : name).focus(); return; }
+
+    button.disabled = true;
+    statusLine.textContent = "שולח...";
+    fetch(LEADS_URL, { method: "POST", body: new URLSearchParams(new FormData(form)) })
+      .then(function (response) { return response.json(); })
+      .then(function (result) {
+        if (!result.ok) throw new Error("rejected");
+        form.reset();
+        statusLine.textContent = "תודה, הפרטים נקלטו. אחזור אליכם בקרוב.";
+      })
+      .catch(function () { statusLine.textContent = "השליחה נכשלה. אפשר לנסות שוב או לפנות בוואטסאפ."; })
+      .then(function () { button.disabled = false; });
   });
 </script>
 </body>
