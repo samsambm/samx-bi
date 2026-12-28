@@ -155,3 +155,5 @@ nav.legal a[aria-current] { font-weight: 700; }
 .lead-form .consent, .lead-form .status { grid-column: 1 / -1; font-size: .9rem; }
 .lead-form .status { font-weight: 700; color: var(--navy); }
 @media (max-width: 860px) { .lead-form { grid-template-columns: 1fr; } .lead-form button { justify-self: stretch; } }
+
+.top-actions { display: flex; gap: 8px; }
