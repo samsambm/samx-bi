@@ -264,8 +264,8 @@
     if (product) text += " (מתעניינים במוצר " + product + ")";
     link.href = "https://wa.me/972542427067?text=" + encodeURIComponent(text);
   });
-  // Lead form. It stays hidden until the address of the Google Apps Script is set here.
-  var LEADS_URL = "";
+  // Lead form. Posts to the Google Apps Script in lead-script.gs; hidden if the address is empty.
+  var LEADS_URL = "https://script.google.com/macros/s/AKfycbw_CyJ-mqWc4Ds7e9kJ2n93Ny20ycCeOAvUwbAd63piIw88irmsdFuBD2yh0jBqELochg/exec";
   var contact = document.getElementById("contact");
   if (LEADS_URL) document.querySelectorAll("#contact, [data-contact]").forEach(function (el) { el.hidden = false; });
 
