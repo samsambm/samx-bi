@@ -38,12 +38,11 @@
 <main id="content">
   <section class="hero">
     <div class="wrap">
-      <p class="kicker">סמי בן מנחם · מפתח BI ואפליקציות · מעל 10 שנות ניסיון</p>
       <h1>מפתח צמוד לעסק, <em>בריטיינר חודשי קבוע</em></h1>
       <p class="lead">מערכות, דוחות ואוטומציות לעסק שלכם, בלי לגייס עובד ובלי פרויקט יקר.</p>
       <p class="from">החל מ־<b>3,900 ₪</b> לחודש + מע״מ · בלי התחייבות</p>
       <div class="actions">
-        <a class="btn" href="#contact" data-contact hidden>השאירו פרטים ואחזור אליכם</a>
+        <a class="btn" href="#contact" data-contact hidden>השאירו פרטים ונחזור אליכם</a>
       </div>
       <p class="alt">או <a data-wa target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a></p>
     </div>
@@ -51,7 +50,7 @@
 
   <section id="contact" class="tinted" hidden>
     <div class="wrap">
-      <h2>השאירו פרטים ואחזור אליכם</h2>
+      <h2>השאירו פרטים ונחזור אליכם</h2>
       <form class="lead-form" novalidate>
         <label>שם<input name="name" autocomplete="name" maxlength="80" required aria-describedby="name-error"><span class="error" id="name-error"></span></label>
         <label>טלפון<input name="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="20" required aria-describedby="phone-error"><span class="error" id="phone-error"></span></label>
@@ -114,7 +113,7 @@
 
   <section id="products">
     <div class="wrap">
-      <h2>מוצרים שכבר פיתחתי</h2>
+      <h2>מוצרים שכבר פיתחנו</h2>
       <p class="sub">מערכות של <bdi dir="ltr">SAM-X</bdi> שאפשר להטמיע אצלכם.</p>
       <div class="grid two">
         <article class="card product wide">
@@ -219,8 +218,8 @@
 
   <section class="tinted">
     <div class="wrap">
-      <h2>מי עומד מאחורי <bdi dir="ltr">SAM-X</bdi></h2>
-      <p class="sub"><strong>סמי בן מנחם</strong>, מפתח BI ואפליקציות לעסקים, עם ניסיון של מעל 10 שנים בתחום. עבדתי עם עסקים ואנשי מקצוע מנדל״ן מניב, קמעונאות, שיווק, מכירות ועוד, ובניתי מערכות ניהול, דוחות ואוטומציות שעובדות ביום־יום במקום אקסל ווואטסאפ.</p>
+      <h2>קצת עלינו</h2>
+      <p class="sub"><bdi dir="ltr">SAM-X</bdi> מפתחת פתרונות BI ואפליקציות לעסקים. את החברה מוביל <strong>סמי בן מנחם</strong>, עם ניסיון של מעל 10 שנים בתחום. עבדנו עם עסקים ואנשי מקצוע מנדל״ן מניב, קמעונאות, שיווק, מכירות ועוד, ובנינו מערכות ניהול, דוחות ואוטומציות שעובדות ביום־יום במקום אקסל ווואטסאפ.</p>
       <div class="grid two">
         <article class="proof"><h3>מערכות ניהול לעסקים</h3><p>פניות, הצעות מחיר, פרויקטים, הזמנות וצוותי שטח במקום אחד, עם הרשאות והתראות.</p></article>
         <article class="proof"><h3>דוחות BI ואוטומציות</h3><p>דשבורדים, דוחות וחיבורים בין מערכות קיימות, שמציגים את תמונת העסק בזמן אמת וחוסכים עבודה ידנית.</p></article>
@@ -298,7 +297,7 @@
       .then(function (result) {
         if (!result.ok) throw new Error("rejected");
         form.reset();
-        statusLine.textContent = "תודה, הפרטים נקלטו. אחזור אליכם בקרוב.";
+        statusLine.textContent = "תודה, הפרטים נקלטו. נחזור אליכם בקרוב.";
       })
       .catch(function () { statusLine.textContent = "השליחה נכשלה. אפשר לנסות שוב או לפנות בוואטסאפ."; })
       .then(function () { button.disabled = false; });
