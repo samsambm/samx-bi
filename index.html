@@ -29,8 +29,8 @@
       <a href="#plans">חבילות</a>
     </nav>
     <div class="top-actions">
-      <a class="btn small ghost" href="#contact" data-contact hidden>השארת פרטים</a>
-      <a class="btn small" data-wa target="_blank" rel="noopener">וואטסאפ</a>
+      <a class="btn small" href="#contact" data-contact hidden>השארת פרטים</a>
+      <a class="btn small ghost" data-wa target="_blank" rel="noopener">וואטסאפ</a>
     </div>
   </div>
 </header>
@@ -38,18 +38,33 @@
 <main id="content">
   <section class="hero">
     <div class="wrap">
-      <p class="kicker">פיתוח BI ואפליקציות לעסקים · מעל 10 שנות ניסיון</p>
-      <h1>פיתוח שוטף בריטיינר חודשי קבוע, במקום <em>פרויקט יקר</em> וחד־פעמי</h1>
-      <p class="lead">העסק שלכם צריך מערכת, דוח או אוטומציה, אבל לא בית תוכנה, לא גיוס מפתח, ולא הצעת מחיר של שש ספרות. בריטיינר חודשי קבוע אתם מקבלים מפתח שמכיר את העסק שלכם, בונה מה שצריך, וממשיך לשפר חודש אחרי חודש.</p>
+      <p class="kicker">סמי בן מנחם · מפתח BI ואפליקציות · מעל 10 שנות ניסיון</p>
+      <h1>מפתח צמוד לעסק, <em>בריטיינר חודשי קבוע</em></h1>
+      <p class="lead">מערכות, דוחות ואוטומציות לעסק שלכם, בלי לגייס עובד ובלי פרויקט יקר.</p>
+      <p class="from">החל מ־<b>3,900 ₪</b> לחודש + מע״מ · בלי התחייבות</p>
       <div class="actions">
-        <a class="btn" data-wa target="_blank" rel="noopener">לקביעת פגישת היכרות בוואטסאפ</a>
-        <a class="btn ghost" href="#contact" data-contact hidden>השאירו פרטים ואחזור אליכם</a>
-        <a class="btn ghost" href="#plans">לחבילות ולמחירים</a>
+        <a class="btn" href="#contact" data-contact hidden>השאירו פרטים ואחזור אליכם</a>
       </div>
+      <p class="alt">או <a data-wa target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a></p>
     </div>
   </section>
 
-  <section id="demos" class="tinted">
+  <section id="contact" class="tinted" hidden>
+    <div class="wrap">
+      <h2>השאירו פרטים ואחזור אליכם</h2>
+      <form class="lead-form" novalidate>
+        <label>שם<input name="name" autocomplete="name" maxlength="80" required aria-describedby="name-error"><span class="error" id="name-error"></span></label>
+        <label>טלפון<input name="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="20" required aria-describedby="phone-error"><span class="error" id="phone-error"></span></label>
+        <label>שם חברה (לא חובה)<input name="company" autocomplete="organization" maxlength="80"></label>
+        <label class="trap" aria-hidden="true">אתר<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn" type="submit">חזרו אליי</button>
+        <p class="consent">הפרטים ישמשו רק כדי לחזור אליכם. <a href="privacy.html">מדיניות הפרטיות</a></p>
+        <p class="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="demos">
     <div class="wrap">
       <h2>ככה זה יכול להיראות</h2>
       <p class="sub">דוגמאות להמחשה עם נתונים בדויים. המסכים שלכם נבנים לפי התהליכים והנתונים של העסק.</p>
@@ -229,20 +244,6 @@
         </div>
         <a class="btn" data-wa target="_blank" rel="noopener">פגישת היכרות קצרה</a>
       </div>
-    </div>
-  </section>
-  <section id="contact" class="tinted" hidden>
-    <div class="wrap">
-      <h2>השאירו פרטים ואחזור אליכם</h2>
-      <form class="lead-form" novalidate>
-        <label>שם<input name="name" autocomplete="name" maxlength="80" required aria-describedby="name-error"><span class="error" id="name-error"></span></label>
-        <label>טלפון<input name="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="20" required aria-describedby="phone-error"><span class="error" id="phone-error"></span></label>
-        <label>שם חברה (לא חובה)<input name="company" autocomplete="organization" maxlength="80"></label>
-        <label class="trap" aria-hidden="true">אתר<input name="website" tabindex="-1" autocomplete="off"></label>
-        <button class="btn" type="submit">חזרו אליי</button>
-        <p class="consent">הפרטים ישמשו רק כדי לחזור אליכם. <a href="privacy.html">מדיניות הפרטיות</a></p>
-        <p class="status" role="status"></p>
-      </form>
     </div>
   </section>
 </main>
